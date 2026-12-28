@@ -169,14 +169,14 @@ public class GraalVMWarning {
         if (wasWarningShown()) return;
 
         // Only show it from the title screen.
-        if (!(Minecraft.getInstance().screen instanceof TitleScreen)) {
+        if (!(Minecraft.getInstance().gui.screen() instanceof TitleScreen)) {
             return;
         }
 
         warningOpened = true;
         markWarningShown();
 
-        Minecraft.getInstance().setScreen(
+        Minecraft.getInstance().gui.setScreen(
             new GraalVMWarningScreen()
         );
     }
@@ -230,7 +230,7 @@ public class GraalVMWarning {
                         Component.literal("Continue Anyway"),
                         button ->
                             Minecraft.getInstance()
-                                .setScreen(null)
+                                .gui.setScreen(null)
                     )
                     .bounds(
                         secondButtonX,
